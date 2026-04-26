@@ -1,0 +1,18 @@
+﻿cff-version: 1.2.0
+title: "DTI-MoE: Drug-Target Interaction Prediction with Multi-Modal Mixture-of-Experts"
+message: "If you use this project in your research, please cite it using this metadata."
+type: software
+authors:
+  - family-names: "DTI-MoE Team"
+    given-names: "Undergraduate Innovation Project"
+repository-code: "https://github.com/ZBK211/MoE-DTI"
+url: "https://github.com/ZBK211/MoE-DTI"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-04-26"
+keywords:
+  - drug-target interaction
+  - protein representation
+  - graph neural networks
+  - mixture of experts
+  - bioinformatics
