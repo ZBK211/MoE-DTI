@@ -1,0 +1,38 @@
+﻿<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#111C3D"/>
+    </linearGradient>
+    <linearGradient id="line1" x1="190" y1="140" x2="1080" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="line2" x1="190" y1="300" x2="1080" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1030" cy="120" r="180" fill="#1E293B" fill-opacity="0.45"/>
+  <circle cx="220" cy="560" r="160" fill="#0F172A" fill-opacity="0.8"/>
+
+  <rect x="130" y="120" rx="18" ry="18" width="1020" height="400" fill="#0F172A" fill-opacity="0.64" stroke="#334155"/>
+
+  <text x="180" y="220" fill="#E2E8F0" font-family="Segoe UI, Arial" font-size="64" font-weight="700">DTI-MoE</text>
+  <text x="184" y="268" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="26">Drug-Target Interaction Prediction with Multi-Modal Mixture-of-Experts</text>
+
+  <line x1="182" y1="300" x2="1096" y2="300" stroke="url(#line1)" stroke-width="3"/>
+
+  <text x="184" y="358" fill="#93C5FD" font-family="Segoe UI, Arial" font-size="24">SMILES Graph Encoder</text>
+  <text x="524" y="358" fill="#C4B5FD" font-family="Segoe UI, Arial" font-size="24">Protein 3D + ESM2 Fusion</text>
+  <text x="900" y="358" fill="#6EE7B7" font-family="Segoe UI, Arial" font-size="24">MoE Multi-Task Heads</text>
+
+  <line x1="182" y1="390" x2="1096" y2="390" stroke="url(#line2)" stroke-width="2.5"/>
+
+  <text x="184" y="448" fill="#E2E8F0" font-family="Segoe UI, Arial" font-size="22">KIBA / DAVIS Benchmark  ·  Streamlit Demo  ·  Reproducible Pipeline</text>
+
+  <rect x="184" y="472" rx="10" ry="10" width="170" height="32" fill="#1D4ED8" fill-opacity="0.85"/>
+  <text x="207" y="494" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="600">Open Source</text>
+</svg>

@@ -1,45 +1,29 @@
 ﻿<div align="center">
 
 # DTI-MoE
-### Drug-Target Interaction Prediction with Multi-Modal Mixture-of-Experts
+### 蛋白质-药物分子靶标相互作用预测（多模态 MoE）
+
+[![English](https://img.shields.io/badge/README-English-2563EB?style=for-the-badge)](README_EN.md)
+[![中文](https://img.shields.io/badge/README-中文-16A34A?style=for-the-badge)](README.md)
+
+<img src="assets/cover_dti_moe.svg" alt="DTI-MoE Cover" width="100%"/>
 
 <p>
   <a href="https://github.com/ZBK211/MoE-DTI"><img src="https://img.shields.io/badge/Repo-MoE--DTI-111827?style=for-the-badge&logo=github" /></a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/PyTorch-2.5-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" />
-</p>
-
-<p>
-面向蛋白质-药物分子靶标相互作用预测的多模态融合系统，覆盖训练、评估、可视化与 Web 演示全链路。<br/>
-从实验复现到在线演示，保持统一工程入口与可追踪结果产物。
+  <img src="https://img.shields.io/github/stars/ZBK211/MoE-DTI?style=for-the-badge" />
+  <img src="https://img.shields.io/github/forks/ZBK211/MoE-DTI?style=for-the-badge" />
+  <img src="https://img.shields.io/github/issues/ZBK211/MoE-DTI?style=for-the-badge" />
+  <img src="https://img.shields.io/github/last-commit/ZBK211/MoE-DTI?style=for-the-badge" />
+  <img src="https://komarev.com/ghpvc/?username=ZBK211&label=Repo%20Views&color=0e75b6&style=for-the-badge" />
 </p>
 
 </div>
 
 ---
 
-## Quick Navigation
+## 项目简介
 
-- [Project Snapshot](#project-snapshot)
-- [Feature Matrix](#feature-matrix)
-- [Model Architecture](#model-architecture)
-- [Repository Layout](#repository-layout)
-- [Quick Start](#quick-start)
-- [Training and Evaluation](#training-and-evaluation)
-- [Benchmark Results](#benchmark-results)
-- [Visualization Gallery](#visualization-gallery)
-- [Reproducibility](#reproducibility)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [Citation](#citation)
-
----
-
-## Project Snapshot
-
-DTI-MoE 是我们大创项目的开源实现，围绕 DTI 任务构建可复现、可演示、可扩展的技术路线。
+DTI-MoE 是我们大创项目的开源实现，围绕 DTI（Drug-Target Interaction）任务构建可复现、可演示、可扩展的工程化方案。
 
 融合三类核心模态：
 
@@ -54,21 +38,21 @@ DTI-MoE 是我们大创项目的开源实现，围绕 DTI 任务构建可复现�
 
 ---
 
-## Feature Matrix
+## 功能矩阵
 
-| Module | Capability | Notes |
+| 模块 | 能力 | 说明 |
 |---|---|---|
-| Molecular Encoder | SMILES -> Graph embedding | 基于 GNN 的分子表示学习 |
-| Protein Encoder | PDB -> Residue graph embedding | 蛋白 3D 拓扑信息编码 |
-| Sequence Branch | ESM2 embedding integration | 与结构信息做多模态融合 |
-| DTI-MoE Core | Sparse expert routing | 提升跨样本表达能力 |
-| Multi-task Head | Regression + Classification | 同时输出亲和力与相互作用概率 |
-| Evaluation Suite | Metrics + Curves + Analysis | 支持散点图、ROC/PR、路由分布、t-SNE |
-| Streamlit App | Interactive inference demo | 输入 SMILES + PDB + Protein ID 即可预测 |
+| Molecular Encoder | SMILES -> 图表征 | 基于 GNN 的分子表示学习 |
+| Protein Encoder | PDB -> 残基图表征 | 引入蛋白 3D 拓扑信息 |
+| Sequence Branch | ESM2 序列表征融合 | 与 3D 表征进行多模态融合 |
+| DTI-MoE Core | 稀疏专家路由 | 增强跨样本表达能力 |
+| Multi-task Head | 回归 + 分类联合学习 | 同时输出亲和力与相互作用概率 |
+| Evaluation Suite | 指标与可视化 | 散点图、ROC/PR、路由分布、t-SNE |
+| Streamlit App | 交互式预测 | 输入 SMILES + PDB + Protein ID 即可推理 |
 
 ---
 
-## Model Architecture
+## 架构流程
 
 ```mermaid
 flowchart LR
@@ -85,46 +69,17 @@ flowchart LR
 
 ---
 
-## Repository Layout
-
-```text
-MoE/
-├─ app.py                         # Streamlit 演示入口
-├─ run_moe.py                     # 训练/测试/可视化统一入口
-├─ eval_visualize.py              # 评估与结果图生成
-├─ moe_model/                     # DTI-MoE 主模型与训练逻辑
-├─ smiles_embedding/              # 分子表征（MolCLR/GCN）
-├─ protein_embedding/             # 蛋白结构与多模态表征
-├─ data/                          # 处理后的 KIBA / DAVIS 数据
-├─ figures/                       # 指标与可视化图
-└─ results/                       # 本地训练产物（默认不入 Git）
-```
-
----
-
-## Quick Start
-
-### Install
+## 快速开始
 
 ```bash
 pip install -r requirements.txt
-```
-
-### Sanity Check
-
-```bash
 python run_moe.py --mode quick_test
-```
-
-### Launch Demo
-
-```bash
 streamlit run app.py
 ```
 
 ---
 
-## Training and Evaluation
+## 训练与评估
 
 ```bash
 # Train
@@ -135,24 +90,13 @@ python run_moe.py --mode train --dataset DAVIS
 python run_moe.py --mode test --dataset KIBA --checkpoint <checkpoint_path>
 python run_moe.py --mode test --dataset DAVIS --checkpoint <checkpoint_path>
 
-# Visualize
+# Visualization
 python eval_visualize.py
 ```
 
-<details>
-<summary><b>Runtime Input Requirement (Streamlit)</b></summary>
-
-- SMILES 字符串
-- PDB 文件
-- 蛋白 ID（需能在 `data/esm2_embeddings.npz` 中检索到）
-
-</details>
-
 ---
 
-## Benchmark Results
-
-当前测试结果（来自 `figures/test_metrics.json`）：
+## Benchmark 结果
 
 | Dataset | RMSE | CI | AUC | AUPR |
 |---|---:|---:|---:|---:|
@@ -161,7 +105,7 @@ python eval_visualize.py
 
 ---
 
-## Visualization Gallery
+## 可视化画廊
 
 | KIBA Training | Joint Training |
 |---|---|
@@ -173,33 +117,12 @@ python eval_visualize.py
 
 ---
 
-## Reproducibility
+## 开源协作
 
-- 统一训练/评估入口脚本
-- 可追踪指标与图像产物
-- 固定随机种子并记录配置
-- 建议锁定 Python / PyTorch / PyG 版本
-
-> Note: GitHub 单文件限制为 100MB，超大 checkpoint 默认不入仓库。
-
----
-
-## Roadmap
-
-- 支持更多 DTI 基准数据集
-- 完善消融实验与统计显著性分析
-- 增加批量推理接口与部署脚本
-- 提供容器化运行方案
-
----
-
-## Contributing
-
-欢迎 issue 和 PR。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## Citation
-
-请参考 [CITATION.cff](CITATION.cff)。
+- 贡献指南：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- 版本记录：[CHANGELOG.md](CHANGELOG.md)
+- 引用信息：[CITATION.cff](CITATION.cff)
 
 ## License
 
