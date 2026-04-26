@@ -1,0 +1,30 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environments
+.venv/
+venv/
+env/
+
+# Logs
+*.log
+
+# Model checkpoints and large artifacts
+results/
+
+smiles_embedding/ckpt_molclr/**/checkpoints/
+smiles_embedding/ckpt_molclr/**/events.out.tfevents.*
+protein_embedding/protein_encoder_pretrained.pt
+protein_embedding/pdb/
+protein_embedding/outputs/protein_3d_npz/
+
+# Runtime output
+.streamlit/

@@ -1,0 +1,23 @@
+﻿# Core
+numpy>=1.25
+pandas>=2.0
+scikit-learn>=1.3
+scipy>=1.10
+
+# Deep learning
+torch>=2.5,<2.6
+torch-geometric>=2.7
+
+# GNN deps for PyG (install matching wheel for your torch/cuda)
+torch-scatter>=2.1
+torch-sparse>=0.6
+torch-cluster>=1.6
+torch-spline-conv>=1.2
+
+# Chemistry / structure
+rdkit-pypi>=2022.9.5
+biopython>=1.83
+
+# App / visualization
+streamlit>=1.35
+matplotlib>=3.8
